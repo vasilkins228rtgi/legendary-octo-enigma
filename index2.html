@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Максим Синельников | Executive Resume</title>
+    
+    <!-- Подключение иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Фоллбэк шрифт (Outfit), визуально похожий на Sober Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           ШРИФТЫ И ПЕРЕМЕННЫЕ
+           ========================================= */
+        :root {
+            --primary-bg: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --text-main: #1E293B;
+            --text-secondary: #64748B;
+            --accent: #0F172A; /* Темно-синий */
+            --accent-light: #334155;
+            --gold: #D4AF37; /* Золотой акцент для топ-менеджмента */
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        /* 
+           ИНСТРУКЦИЯ ПО ПОДКЛЮЧЕНИЮ SOBER SANS:
+           1. Скачайте файлы шрифта Sober Sans (например, SoberSans-Regular.otf и SoberSans-Bold.otf).
+           2. Положите их в папку со шрифтами (например, /fonts/).
+           3. Раскомментируйте код ниже и укажите правильные пути.
+        */
+        /*
+        @font-face {
+            font-family: 'Sober Sans';
+            src: url('/fonts/SoberSans-Regular.woff2') format('woff2'),
+                 url('/fonts/SoberSans-Regular.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Sober Sans';
+            src: url('/fonts/SoberSans-Bold.woff2') format('woff2'),
+                 url('/fonts/SoberSans-Bold.woff') format('woff');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        */
+
+        /* Применяем шрифты */
+        h1, h2, h3, h4, .nav-brand, .btn {
+            font-family: 'Sober Sans', 'Outfit', sans-serif;
+        }
+
+        body, p, li, span, a {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* =========================================
+           БАЗОВЫЕ СТИЛИ
+           ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            max-width: 600px;
+        }
+
+        /* =========================================
+           НАВИГАЦИЯ
+           ========================================= */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .nav-brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-brand span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .burger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        /* =========================================
+           HERO SECTION
+           ========================================= */
+        .hero {
+            padding-top: 150px;
+            padding-bottom: 100px;
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212,175,55,0.15) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero-role {
+            font-size: 1.25rem;
+            color: #94A3B8;
+            margin-bottom: 2rem;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        .hero-contacts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.05);
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: var(--transition);
+            text-decoration: none;
+            color: white;
+        }
+
+        .contact-item:hover {
+            background: rgba(212,175,55,0.1);
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .contact-item i {
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        .contact-item span {
+            font-size: 0.9rem;
+        }
+
+        /* =========================================
+           КЛЮЧЕВЫЕ ДОСТИЖЕНИЯ
+           ========================================= */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .achievement-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid #E2E8F0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievement-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gold);
+            transform: scaleY(0);
+            transition: var(--transition);
+            transform-origin: bottom;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .achievement-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .achievement-icon {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .achievement-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .achievement-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* =========================================
+           ОПЫТ РАБОТЫ (АККОРДЕОН)
+           ========================================= */
+        .accordion-item {
+            background: var(--card-bg);
+            margin-bottom: 16px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid #E2E8F0;
+        }
+
+        .accordion-header {
+            padding: 20px 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .accordion-header:hover {
+            background: #F1F5F9;
+        }
+
+        .accordion-header h3 {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .accordion-header .company {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .accordion-header .period {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .accordion-icon {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(45deg);
+            color: var(--gold);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            background: #FAFAFA;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 1000px; /* Достаточно большое значение */
+            padding: 0 30px 30px;
+        }
+
+        .accordion-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .accordion-content li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 12px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .accordion-content li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        /* =========================================
+           ОБРАЗОВАНИЕ И АКТИВНОСТЬ
+           ========================================= */
+        .two-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .info-block {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid #E2E8F0;
+        }
+
+        .info-block h3 {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-block h3 i {
+            color: var(--gold);
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #E2E8F0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-list .title {
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .info-list .desc {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            text-align: right;
+        }
+
+        /* Хобби */
+        .hobbies-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .hobby-tag {
+            background: #F1F5F9;
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .hobby-tag:hover {
+            background: var(--gold);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        footer {
+            background: var(--accent);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer p {
+            color: #94A3B8;
+            font-size: 0.9rem;
+        }
+
+        footer .social-links {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        footer .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        footer .social-links a:hover {
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        /* =========================================
+           АНИМАЦИИ
+           ========================================= */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           АДАПТИВНОСТЬ
+           ========================================= */
+        @media (max-width: 992px) {
+            .two-cols {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                gap: 30px;
+                transition: var(--transition);
+                box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .burger {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-role {
+                font-size: 1.1rem;
+            }
+
+            .hero-contacts {
+                flex-direction: column;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .accordion-header {
+                padding: 15px 20px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+            
+            .accordion-icon {
+                position: absolute;
+                right: 20px;
+                top: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- НАВИГАЦИЯ -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#hero" class="nav-brand">М.Синельников<span>.</span></a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#achievements">Достижения</a></li>
+                    <li><a href="#experience">Опыт</a></li>
+                    <li><a href="#education">Образование</a></li>
+                    <li><a href="#activities">Активность</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+                <div class="burger" id="burger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Максим <span>Синельников</span></h1>
+                <p class="hero-role">
+                    Генеральный / Коммерческий директор | Руководитель филиала | Директор по развитию и цифровой трансформации<br>
+                    <strong style="color: #D4AF37;">20+ лет</strong> управленческого опыта в ведущих российских и зарубежных компаниях.
+                </p>
+                
+                <div class="hero-contacts" id="contacts">
+                    <a href="tel:+79397086939" class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+7 (939) 708 69 39</span>
+                    </a>
+                    <a href="https://t.me/Max_K2" target="_blank" class="contact-item">
+                        <i class="fab fa-telegram-plane"></i>
+                        <span>@Max_K2</span>
+                    </a>
+                    <a href="mailto:maxim_sinelnikov@mba.skolkovo.ru" class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>maxim_sinelnikov@mba.skolkovo.ru</span>
+                    </a>
+                    <a href="https://linkedin.com/in/maksim-sinelnikov-72827365" target="_blank" class="contact-item">
+                        <i class="fab fa-linkedin-in"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    <div class="contact-item" style="cursor: default;">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Самара / Москва</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КЛЮЧЕВЫЕ ДОСТИЖЕНИЯ -->
+    <section id="achievements">
+        <div class="container">
+            <h2 class="section-title fade-in">Ключевые достижения</h2>
+            <p class="section-subtitle fade-in">Масштабирование бизнеса, выход на новые рынки и цифровая трансформация.</p>
+            
+            <div class="achievements-grid">
+                <div class="achievement-card fade-in">
+                    <div class="achievement-icon"><i class="fas fa-globe-americas"></i></div>
+                    <h3>Развитие ВЭД с 0 до 1,5+ млрд ₽</h3>
+                    <p>Организация и развитие направления ВЭД в ГК «Электрощит». Продажи электротехнической продукции 0,4-220 кВ в более чем 20 стран дальнего и ближнего зарубежья за 10 лет.</p>
+                </div>
+                <div class="achievement-card fade-in">
+                    <div class="achievement-icon"><i class="fas fa-atom"></i></div>
+                    <h3>Поставки на все 10 АЭС РФ</h3>
+                    <p>Организация продаж «с нуля» на все 10 АЭС в РФ и более 40 предприятий Росатома за 7 лет. Выручка предприятия более 20 млрд руб/г.</p>
+                </div>
+                <div class="achievement-card fade-in">
+                    <div class="achievement-icon"><i class="fas fa-snowflake"></i></div>
+                    <h3>Арктик СПГ-2 (НОВАТЭК)</h3>
+                    <p>Организация инжиниринговых услуг и управление комплексными проектами в сложном арктическом регионе (г. Мурманск). Мобилизация и координация до 50 чел. персонала.</p>
+                </div>
+                <div class="achievement-card fade-in">
+                    <div class="achievement-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Лидерство Schneider Electric</h3>
+                    <p>Открытие и развитие представительства иностранной компании в РФ с 0 до лидера рынка. Создание сети из более чем 100 партнеров в регионе.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОПЫТ РАБОТЫ -->
+    <section id="experience" style="background: #F1F5F9;">
+        <div class="container">
+            <h2 class="section-title fade-in">Опыт работы</h2>
+            <p class="section-subtitle fade-in">Управление компаниями, филиалами и стратегическими проектами.</p>
+
+            <div class="accordion fade-in">
+                <!-- НУТАНС -->
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <div>
+                            <h3>Директор по развитию и цифровой трансформации</h3>
+                            <div class="company">ПКФ НУТАНС</div>
+                            <div class="period">Март 2022 – Настоящее время</div>
+                        </div>
+                        <div class="accordion-icon"><i class="fas fa-plus"></i></div>
+                    </div>
+                    <div class="accordion-content">
+                        <ul>
+                            <li>Цифровая трансформация бизнеса, внедрение ИИ в бизнес-процессы. Увеличение выручки в каждом направлении более чем в 2 раза за 3 года.</li>
+                            <li>Поставка оборудования 0,4-220 кВ под комплексные проекты (РусГазАльянс, ПАО "Газпром").</li>
+                            <li>Инжиниринг и роботизация производственных процессов. Поставка станков с ЧПУ с роботизированной загрузкой.</li>
+                            <li>Инвестиции в инновационные проекты: запуск «Safe-Charger.ru». Создание партнерской сети (E-Prom, Яблочков, ПСС и др.).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- ТрансСтрой -->
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <div>
+                            <h3>Заместитель генерального директора по развитию</h3>
+                            <div class="company">ТрансСтрой</div>
+                            <div class="period">Январь 2020 – Февраль 2022</div>
+                        </div>
+                        <div class="accordion-icon"><i class="fas fa-plus"></i></div>
+                    </div>
+                    <div class="accordion-content">
+                        <ul>
+                            <li>Организовал с нуля сотрудничество с Арктик СПГ-2 (ген. заказчик НОВАТЭК). Привел стратегического заказчика, скоординировал аккредитацию.</li>
+                            <li>Управление комплексными проектами по поставкам оборудования и инженерных услуг для АРКТИК СПГ-2 (электромонтаж, пуско-наладка, HVAC).</li>
+                            <li>Организация производственной площадки в г. Мурманск, мобилизация персонала в координации с генподрядчиком.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Доппельмайр -->
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <div>
+                            <h3>Директор Представительства (CEO)</h3>
+                            <div class="company">Доппельмайр Раша (DOPPELMAYR GARAVENTA Group)</div>
+                            <div class="period">Июль 2018 – Декабрь 2019</div>
+                        </div>
+                        <div class="accordion-icon"><i class="fas fa-plus"></i></div>
+                    </div>
+                    <div class="accordion-content">
+                        <ul>
+                            <li>Руководство деятельностью представительства (120 чел) по строительству канатных дорог в РФ и СНГ (Узбекистан, Казахстан, Грузия).</li>
+                            <li>Лично курировал 10 инфраструктурных проектов, включая систему транспортировки пассажиров аэропорта Шереметьево, «Воздушный трамвай» на ВДНХ, Газпром (Красная Поляна), Роза Хутор, Манжерок.</li>
+                            <li>Координация PR и GR. Личные интервью в FORBES, РБК, Коммерсант, Ведомости.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Электрощит -->
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <div>
+                            <h3>Директор по ВЭД / Коммерческий Директор (Атомная энергетика)</h3>
+                            <div class="company">ГК "Электрощит-ТМ Самара" (Слияние с Schneider Electric)</div>
+                            <div class="period">2002 – 2018</div>
+                        </div>
+                        <div class="accordion-icon"><i class="fas fa-plus"></i></div>
+                    </div>
+                    <div class="accordion-content">
+                        <ul>
+                            <li>Развитие продаж сложной электротехнической продукции 0,4-220 кВ в дальнее и ближнее зарубежье. Открытие представительств в 20+ странах.</li>
+                            <li>Согласование продукции и начало поставок «с нуля» на предприятия ГК Росатом. Поставки на все 10 АЭС в РФ и АЭС «Куданкулам» в Индию.</li>
+                            <li>Достигнут общий объем продаж ГК - 25 млрд руб/год. Реализованы крупные проекты "под ключ" на Кубе (реконструкция энергосистемы на 70 млн $), в Киргизии, Украине, Туркмении.</li>
+                            <li>Косвенное управление конструкторской, производственной службами, снабжением и отгрузками (штат 12 500 чел).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Schneider Electric -->
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <div>
+                            <h3>Директор филиала (СЕО)</h3>
+                            <div class="company">Schneider Electric</div>
+                            <div class="period">Апрель 1998 – Сентябрь 2002</div>
+                        </div>
+                        <div class="accordion-icon"><i class="fas fa-plus"></i></div>
+                    </div>
+                    <div class="accordion-content">
+                        <ul>
+                            <li>Открытие и развитие представительства иностранной компании в РФ с 0 до лидера рынка.</li>
+                            <li>Создание сети из более чем 100 партнеров (проектные институты, монтажные организации, системные интеграторы, дилеры).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОБРАЗОВАНИЕ И АКТИВНОСТЬ -->
+    <section id="education">
+        <div class="container">
+            <div class="two-cols">
+                <!-- Образование -->
+                <div class="info-block fade-in">
+                    <h3><i class="fas fa-graduation-cap"></i> Образование и Курсы</h3>
+                    <ul class="info-list">
+                        <li>
+                            <div>
+                                <div class="title">Executive MBA</div>
+                                <div class="desc" style="text-align: left; color: var(--text-secondary); font-size: 0.85rem;">МШУ СКОЛКОВО</div>
+                            </div>
+                            <div class="desc">2014</div>
+                        </li>
+                        <li>
+                            <div>
+                                <div class="title">Кандидат экономических наук (к.э.н.)</div>
+                                <div class="desc" style="text-align: left; color: var(--text-secondary); font-size: 0.85rem;">СГЭУ</div>
+                            </div>
+                            <div class="desc">2002</div>
+                        </li>
+                        <li>
+                            <div>
+                                <div class="title">2 высших образования</div>
+                                <div class="desc" style="text-align: left; color: var(--text-secondary); font-size: 0.85rem;">Экономическое (СГАУ), Юридическое (Синергия)</div>
+                            </div>
+                            <div class="desc">1998 / 2026</div>
+                        </li>
+                        <li>
+                            <div>
+                                <div class="title">Управление проектами</div>
+                                <div class="desc" style="text-align: left; color: var(--text-secondary); font-size: 0.85rem;">Академия Проектного Спецназа</div>
+                            </div>
+                            <div class="desc">2019</div>
+                        </li>
+                        <li>
+                            <div>
+                                <div class="title">Клуб независимых Директоров</div>
+                                <div class="desc" style="text-align: left; color: var(--text-secondary); font-size: 0.85rem;">МШУ SKOLKOVO</div>
+                            </div>
+                            <div class="desc">2016-2018</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Общественная деятельность -->
+                <div class="info-block fade-in" id="activities">
+                    <h3><i class="fas fa-users"></i> Общественная деятельность</h3>
+                    <ul class="info-list">
+                        <li>
+                            <div>
+                                <div class="title">Член Совета Директоров</div>
+                                <div class="desc" style="text-align: left; color: var(--text-secondary); font-size: 0.85rem;">Ассоциация Строителей Сколково</div>
+                            </div>
+                            <div class="desc">2015-2016</div>
+                        </li>
+                        <li>
+                            <div>
+                                <div class="title">Эксперт</div>
+                                <div class="desc" style="text-align: left; color: var(--text-secondary); font-size: 0.85rem;">Российский Экспортный Центр</div>
+                            </div>
+                            <div class="desc">2020</div>
+                        </li>
+                        <li>
+                            <div>
+                                <div class="title">Региональный представитель</div>
+                                <div class="desc" style="text-align: left; color: var(--text-secondary); font-size: 0.85rem;">Российско-Сингапурский Деловой Совет</div>
+                            </div>
+                            <div class="desc">2019</div>
+                        </li>
+                        <li>
+                            <div>
+                                <div class="title">Сооснователь и Президент</div>
+                                <div class="desc" style="text-align: left; color: var(--text-secondary); font-size: 0.85rem;">AIESEC-Самара</div>
+                            </div>
+                            <div class="desc">1995-1997</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Хобби -->
+            <div class="info-block fade-in" style="margin-top: 40px;">
+                <h3><i class="fas fa-heart"></i> Хобби и Личные достижения</h3>
+                <div class="hobbies-grid">
+                    <div class="hobby-tag"><i class="fas fa-sailboat"></i> Яхтинг (Победы в кубках SFC, Чемпионат Бизнес Школ)</div>
+                    <div class="hobby-tag"><i class="fas fa-mountain"></i> Альпинизм (Восхождение на Эльбрус)</div>
+                    <div class="hobby-tag"><i class="fas fa-running"></i> Триатлон</div>
+                    <div class="hobby-tag"><i class="fas fa-skiing"></i> Горные лыжи</div>
+                    <div class="hobby-tag"><i class="fas fa-wind"></i> Кайтинг</div>
+                    <div class="hobby-tag"><i class="fas fa-map-marked-alt"></i> Путешествия (Жигулевская кругосветка)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://t.me/Max_K2" target="_blank"><i class="fab fa-telegram-plane"></i></a>
+                <a href="https://linkedin.com/in/maksim-sinelnikov-72827365" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                <a href="mailto:maxim_sinelnikov@mba.skolkovo.ru"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p>&copy; 2024 Максим Синельников. Executive Resume & Portfolio.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. Мобильное меню (Бургер)
+        const burger = document.getElementById('burger');
+        const navLinks = document.getElementById('navLinks');
+
+        burger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = burger.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Закрытие меню при клике на ссылку
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = burger.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-times');
+            });
+        });
+
+        // 2. Аккордеон для опыта работы
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const item = header.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                // Закрыть все остальные (опционально, для поведения "аккордеона")
+                document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+                
+                // Открыть текущий, если он был закрыт
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // 3. Анимация появления при скролле (Intersection Observer)
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Анимируем только один раз
+                }
+            });
+        }, observerOptions);
+
+        fadeElements.forEach(el => observer.observe(el));
+
+        // 4. Изменение фона навигации при скролле
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.05)';
+            }
+        });
+    </script>
+</body>
+</html>
